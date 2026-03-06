@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Funda FML Downloader",
+  "version": "1.0.0",
+  "description": "Download Floorplanner (.fml) floorplan files from Funda.nl listing pages for import into Floorplanner.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["downloads", "storage", "activeTab", "notifications", "scripting"],
+  "host_permissions": ["*://*.funda.nl/*", "*://*.amazonaws.com/*"],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "Download FML floorplan"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.funda.nl/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.funda.nl/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
