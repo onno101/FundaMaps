@@ -23,17 +23,4 @@ python download_fml.py https://www.funda.nl/koop/amsterdam/huis-123456/
 
 ## Privacy policy (GitHub Pages)
 
-The privacy policy is in `docs/index.html`. To publish it:
-
-1. Create a GitHub repo and push this project.
-2. Go to **Settings → Pages**.
-3. Under **Source**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/docs` folder, then **Save**.
-
-The policy will be at `https://<username>.github.io/<repo-name>/`. Use this URL in the Chrome Web Store privacy policy field.
-
-## Publishing to Chrome Web Store
-
-1. Run `python create_icons.py` in the `extension` folder to regenerate icons (requires Pillow).
-2. Create the ZIP: from the `extension` folder run `zip -r ../funda-fml-downloader.zip manifest.json background.js content.js inject.js icons/`
-3. Upload `funda-fml-downloader.zip` at [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
+The privacy policy can be found on https://onno101.github.io/FundaMaps/
